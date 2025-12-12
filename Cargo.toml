@@ -1,0 +1,25 @@
+[package]
+name = "w6100-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Safe Rust wrapper for W6100 Ethernet controller on ESP32 via ESP-IDF"
+repository = "https://github.com/docwilco/w6100-workspace"
+keywords = ["esp32", "esp-idf", "ethernet", "w6100", "wiznet"]
+categories = ["embedded", "network-programming"]
+
+[dependencies]
+esp-idf-svc = { path = "../esp-idf-svc", features = ["eth_raw"] }
+log = "0.4"
+
+[features]
+default = []
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+extra_components = [
+    { component_dirs = "../w6100", bindings_header = "src/bindings.h", bindings_module = "w6100" },
+]
